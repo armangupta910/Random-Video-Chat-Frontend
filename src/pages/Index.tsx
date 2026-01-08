@@ -182,7 +182,7 @@ const Index = () => {
     toast({ title: "Searching", description: "Looking for a new match..." });
 
     try {
-      const resp = await fetch("http://localhost:8000/registerForMatching", {
+      const resp = await fetch("https://matching-xyna.onrender.com/registerForMatching", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name }),
@@ -555,7 +555,7 @@ const sendChatMessage = (message: string) => {
 
       // toast({ title: "🔌 Signaling WS", description: "Connecting to signaling server..." });
       const ws = new WebSocket(
-        `ws://localhost:4000/ws/${encodeURIComponent(username)}`
+        `wss://signalling-9cfx.onrender.com/ws/${encodeURIComponent(username)}`
       );
 
       ws.onopen = () => {
@@ -594,7 +594,7 @@ const sendChatMessage = (message: string) => {
 
       // toast({ title: "🔌 Matching WS", description: "Connecting to matching server..." });
       const ws = new WebSocket(
-        `ws://localhost:8000/ws/${encodeURIComponent(username)}`
+        `wss://matching-xyna.onrender.com/ws/${encodeURIComponent(username)}`
       );
 
       ws.onopen = () => {
@@ -763,7 +763,7 @@ const sendChatMessage = (message: string) => {
       setName(userName);
 
       try {
-        const resp = await fetch("http://localhost:8000/registerForMatching", {
+        const resp = await fetch("https://matching-xyna.onrender.com/registerForMatching", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name: userName }),
